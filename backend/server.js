@@ -60,6 +60,19 @@ app.get("/api/summaries", async (req, res) => {
 
   res.json(data);
 });
+app.get("/api/dashboard/summary", async (req, res) => {
+  try {
+    // TEMP: static data (replace with Supabase later)
+    res.json({
+      totalCalls: 124,
+      summariesGenerated: 98,
+      complianceWarnings: 6,
+      successfulCalls: 92
+    });
+  } catch (err) {
+    res.status(500).json({ error: "Dashboard data failed" });
+  }
+});
 
 
 
